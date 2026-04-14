@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.xcworkspace
+*.xcodeproj/project.xcworkspace/
+
+# SwiftPM
+.build/
+Package.resolved
+
+# Build artifacts
+build/
+
+# Logs
+*.log

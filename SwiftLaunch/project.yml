@@ -1,0 +1,24 @@
+name: SwiftLaunch
+options:
+  bundleIdPrefix: com.example
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: 13.0
+targets:
+  SwiftLaunch:
+    type: application
+    platform: macOS
+    sources:
+      - path: .
+        excludes:
+          - project.yml
+          - ROADMAP.md
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.SwiftLaunch
+        PRODUCT_NAME: SwiftLaunch
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_LSUIElement: true
+        INFOPLIST_KEY_CFBundleDisplayName: SwiftLaunch
+        INFOPLIST_KEY_CFBundleName: SwiftLaunch
+        INFOPLIST_KEY_NSHumanReadableCopyright: Copyright © 2026
