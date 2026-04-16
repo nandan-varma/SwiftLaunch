@@ -22,17 +22,14 @@ xcodebuild \
   -configuration Release \
   -sdk macosx \
   -derivedDataPath "$DERIVED_DATA" \
+  CONFIGURATION_BUILD_DIR="$BUILD_DIR" \
   build
 
-APP_SOURCE="$DERIVED_DATA/Build/Products/Release/$APP_NAME.app"
 APP_TARGET="$BUILD_DIR/$APP_NAME.app"
 
-if [[ ! -d "$APP_SOURCE" ]]; then
-  echo "Build succeeded but $APP_SOURCE not found." >&2
+if [[ ! -d "$APP_TARGET" ]]; then
+  echo "Build succeeded but $APP_TARGET not found." >&2
   exit 1
 fi
-
-rm -rf "$APP_TARGET"
-cp -R "$APP_SOURCE" "$APP_TARGET"
 
 echo "Built $APP_TARGET"

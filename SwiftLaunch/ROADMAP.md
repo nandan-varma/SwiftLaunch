@@ -4,8 +4,8 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 ## Status
 
-- Current phase: Phase 0 - Project bootstrap and scaffolding
-- In progress: Generate Xcode project and align build scripts
+- Current phase: Phase 3 - Calculator mode
+- In progress: Detect math input
 - Last updated: 2026-02-21
 
 ## Phase 0 - Project bootstrap and scaffolding
@@ -57,9 +57,9 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 ### Deliverables
 
-- [ ] `HotkeyService` using CGEventTap
-- [ ] Overlay `NSWindow` with blur background
-- [ ] Toggle logic + escape/click-outside close
+- [x] `HotkeyService` using CGEventTap
+- [x] Overlay `NSWindow` with blur background
+- [x] Toggle logic + escape/click-outside close
 
 ### Files
 
@@ -86,9 +86,9 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 ### Deliverables
 
-- [ ] `SearchManager` stub with in-memory dataset
-- [ ] `SearchViewModel` + debounced query updates
-- [ ] Sectioned results UI
+- [x] `SearchManager` stub with in-memory dataset
+- [x] `SearchViewModel` + debounced query updates
+- [x] Sectioned results UI
 
 ### Files
 
