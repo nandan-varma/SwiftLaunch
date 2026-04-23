@@ -22,6 +22,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             object: nil
         )
 
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleWindowPermissionRequired),
+            name: Notification.Name("SwiftLaunchWindowPermissionRequired"),
+            object: nil
+        )
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleHideWindow),
+            name: Notification.Name("SwiftLaunchHideWindow"),
+            object: nil
+        )
+
         hotkeyService.start()
     }
 
@@ -91,6 +105,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.window = window
     }
 
+    @objc private func handleWindowPermissionRequired() {
+        let alert = NSAlert()
+        alert.messageText = "Enable Accessibility Access"
+        alert.informativeText = "SwiftLaunch needs Accessibility permission to focus specific windows. Enable it in System Settings → Privacy & Security → Accessibility."
+        alert.addButton(withTitle: "Open Settings")
+        alert.addButton(withTitle: "Not Now")
+        let response = alert.runModal()
+        if response == .alertFirstButtonReturn {
+            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+                NSWorkspace.shared.open(url)
+            }
+        }
+    }
+
     @objc private func handleHotkeyPermissionRequired() {
         let alert = NSAlert()
         alert.messageText = "Enable Accessibility Access"
@@ -117,6 +145,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func hideWindow() {
         stopDismissMonitors()
         window?.orderOut(nil)
+    }
+
+    @objc private func handleHideWindow() {
+        hideWindow()
     }
 
     private func startDismissMonitors() {

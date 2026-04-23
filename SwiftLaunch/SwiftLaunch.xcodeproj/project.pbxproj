@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		01C857DE1151D049329B4A69 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D8078A958130B1A9D3C35B /* AppDelegate.swift */; };
+		06D9C61DD7CBFB365544F386 /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5AB95385DC17FED5E03DF47 /* WindowManager.swift */; };
 		162110FC89B3A5F90D9EA9C8 /* SearchManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08686864C58EE5501E4D30AA /* SearchManager.swift */; };
 		2D5B808805D7B45163D81ACF /* HotkeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E75116031313781170182F8C /* HotkeyService.swift */; };
 		42B933154B35C9694A2B3817 /* SwiftLaunch.xcodeproj in Resources */ = {isa = PBXBuildFile; fileRef = 31D8C03A15FF24376D1E87F0 /* SwiftLaunch.xcodeproj */; };
@@ -16,18 +17,21 @@
 		C16A7125A5A472E62CA17FAE /* SwiftLaunchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684D8CEF3B5A3F5FEBD8A64C /* SwiftLaunchApp.swift */; };
 		C33D8B21B08AD95ADFE13F45 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73DAC1A3E62E116B31F6CDB9 /* SearchViewModel.swift */; };
 		C9C47D8FB335430424432966 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8FE1AB328424E303784BD5 /* ContentView.swift */; };
+		DF8CBE4BBD6CF242AE36FA83 /* AppManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1383BEA2B682627ED9CA5A3F /* AppManager.swift */; };
 		F24CEF1EC7E7009395F044C9 /* SearchSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B48CA65C51C12FBBDDA5A /* SearchSection.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		08686864C58EE5501E4D30AA /* SearchManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchManager.swift; sourceTree = "<group>"; };
 		101B48CA65C51C12FBBDDA5A /* SearchSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSection.swift; sourceTree = "<group>"; };
+		1383BEA2B682627ED9CA5A3F /* AppManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppManager.swift; sourceTree = "<group>"; };
 		31D8C03A15FF24376D1E87F0 /* SwiftLaunch.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = SwiftLaunch.xcodeproj; sourceTree = "<group>"; };
 		684D8CEF3B5A3F5FEBD8A64C /* SwiftLaunchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftLaunchApp.swift; sourceTree = "<group>"; };
 		73DAC1A3E62E116B31F6CDB9 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
 		8BC83CD0CED4D9491D734B4A /* ResultsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsListView.swift; sourceTree = "<group>"; };
 		A08CCCB176A37204D79FD699 /* SearchItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchItem.swift; sourceTree = "<group>"; };
 		A3963E77B9CBB780B9D29759 /* SwiftLaunch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftLaunch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B5AB95385DC17FED5E03DF47 /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
 		C2D8078A958130B1A9D3C35B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		E75116031313781170182F8C /* HotkeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyService.swift; sourceTree = "<group>"; };
 		EC8FE1AB328424E303784BD5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -89,8 +93,10 @@
 		9802724722EFF0FA41A12B35 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				1383BEA2B682627ED9CA5A3F /* AppManager.swift */,
 				E75116031313781170182F8C /* HotkeyService.swift */,
 				08686864C58EE5501E4D30AA /* SearchManager.swift */,
+				B5AB95385DC17FED5E03DF47 /* WindowManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -170,6 +176,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				01C857DE1151D049329B4A69 /* AppDelegate.swift in Sources */,
+				DF8CBE4BBD6CF242AE36FA83 /* AppManager.swift in Sources */,
 				C9C47D8FB335430424432966 /* ContentView.swift in Sources */,
 				2D5B808805D7B45163D81ACF /* HotkeyService.swift in Sources */,
 				460F1E3BA4E2225AFEF87767 /* ResultsListView.swift in Sources */,
@@ -178,6 +185,7 @@
 				F24CEF1EC7E7009395F044C9 /* SearchSection.swift in Sources */,
 				C33D8B21B08AD95ADFE13F45 /* SearchViewModel.swift in Sources */,
 				C16A7125A5A472E62CA17FAE /* SwiftLaunchApp.swift in Sources */,
+				06D9C61DD7CBFB365544F386 /* WindowManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

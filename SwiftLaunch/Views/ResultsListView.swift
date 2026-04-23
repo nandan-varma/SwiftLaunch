@@ -6,25 +6,34 @@ struct ResultsListView: View {
     let onSelect: (SearchItem) -> Void
 
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 16) {
-                ForEach(sections) { section in
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(section.title)
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundColor(.secondary)
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 16) {
+                    ForEach(sections) { section in
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(section.title)
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundColor(.secondary)
 
-                        ForEach(section.items) { item in
-                            ResultRow(item: item, isSelected: item.id == selectedID) {
-                                onSelect(item)
+                            ForEach(section.items) { item in
+                                ResultRow(item: item, isSelected: item.id == selectedID) {
+                                    onSelect(item)
+                                }
+                                .id(item.id)
                             }
                         }
                     }
                 }
+                .padding(.vertical, 6)
             }
-            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onChange(of: selectedID) { value in
+                guard let value else { return }
+                withAnimation(.easeInOut(duration: 0.12)) {
+                    proxy.scrollTo(value, anchor: .center)
+                }
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
@@ -40,8 +49,15 @@ private struct ResultRow: View {
                 .frame(width: 10, height: 10)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(item.title)
-                    .font(.system(size: 14, weight: .medium))
+                HStack(spacing: 6) {
+                    Text(item.title)
+                        .font(.system(size: 14, weight: .medium))
+                    if item.kind == .app, let appInfo = item.appInfo, appInfo.isRunning {
+                        Circle()
+                            .fill(Color.green.opacity(0.85))
+                            .frame(width: 6, height: 6)
+                    }
+                }
                 Text(item.subtitle)
                     .font(.system(size: 12, weight: .regular))
                     .foregroundColor(.secondary)
@@ -83,6 +99,8 @@ private struct ResultRow: View {
             return Color.teal.opacity(0.85)
         case .clipboard:
             return Color.pink.opacity(0.85)
+        case .window:
+            return Color.purple.opacity(0.75)
         }
     }
 }

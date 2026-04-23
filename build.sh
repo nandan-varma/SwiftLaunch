@@ -8,6 +8,15 @@ DERIVED_DATA="$BUILD_DIR/DerivedData"
 APP_NAME="SwiftLaunch"
 
 PROJECT_PATH="$PROJECT_DIR/SwiftLaunch.xcodeproj"
+PROJECT_YML="$PROJECT_DIR/project.yml"
+
+if [[ -f "$PROJECT_YML" ]]; then
+  if ! command -v xcodegen >/dev/null 2>&1; then
+    echo "xcodegen not found. Install it or generate the project manually." >&2
+    exit 1
+  fi
+  (cd "$PROJECT_DIR" && xcodegen)
+fi
 
 if [[ ! -d "$PROJECT_PATH" ]]; then
   echo "No .xcodeproj found at $PROJECT_PATH. Run xcodegen in $PROJECT_DIR first." >&2

@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import Foundation
 
@@ -9,6 +10,7 @@ final class SearchViewModel: ObservableObject {
 
     private let manager = SearchManager()
     private var cancellables = Set<AnyCancellable>()
+    private var refreshTimer: AnyCancellable?
 
     enum MoveDirection {
         case up
@@ -26,6 +28,13 @@ final class SearchViewModel: ObservableObject {
                 self?.updateResults(for: query)
             }
             .store(in: &cancellables)
+
+        refreshTimer = Timer.publish(every: 2.5, on: .main, in: .common)
+            .autoconnect()
+            .sink { [weak self] _ in
+                guard let self else { return }
+                self.updateResults(for: self.query)
+            }
     }
 
     func moveSelection(direction: MoveDirection) {
@@ -43,6 +52,28 @@ final class SearchViewModel: ObservableObject {
 
     func select(item: SearchItem) {
         selectedItem = item
+    }
+
+    func activateSelected() {
+        guard let selectedItem else { return }
+        switch selectedItem.kind {
+        case .app:
+            if let appInfo = selectedItem.appInfo {
+                if appInfo.isRunning {
+                    if let app = NSRunningApplication.runningApplications(withBundleIdentifier: appInfo.bundleIdentifier).first {
+                        app.activate(options: [NSApplication.ActivationOptions.activateAllWindows, NSApplication.ActivationOptions.activateIgnoringOtherApps])
+                    }
+                } else {
+                    NSWorkspace.shared.openApplication(at: appInfo.url, configuration: NSWorkspace.OpenConfiguration())
+                }
+            }
+        case .window:
+            if let windowInfo = selectedItem.windowInfo {
+                WindowManager.shared.activateWindow(windowInfo)
+            }
+        default:
+            break
+        }
     }
 
     private var flatItems: [SearchItem] {

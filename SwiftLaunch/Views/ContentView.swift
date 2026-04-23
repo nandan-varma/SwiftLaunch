@@ -67,9 +67,8 @@ struct ContentView: View {
             }
         }
         .onSubmit {
-            if viewModel.selectedItem != nil {
-                NSSound.beep()
-            }
+            viewModel.activateSelected()
+            NotificationCenter.default.post(name: Notification.Name("SwiftLaunchHideWindow"), object: nil)
         }
     }
 
