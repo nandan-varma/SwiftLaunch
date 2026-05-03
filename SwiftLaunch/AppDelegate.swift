@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let hotkeyService = HotkeyService()
     private var clickOutsideMonitor: Any?
     private var escapeMonitor: Any?
+    private var settingsWindow: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NotificationCenter.default.addObserver(
@@ -37,6 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
 
         hotkeyService.start()
+
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -60,7 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let hostingView = NSHostingView(rootView: contentView)
 
         let visual = NSVisualEffectView()
-        visual.material = .hudWindow
+        visual.material = .popover
         visual.state = .active
         visual.blendingMode = .behindWindow
 
@@ -68,7 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         container.addSubview(visual)
         container.addSubview(hostingView)
         container.wantsLayer = true
-        container.layer?.cornerRadius = 16
+        container.layer?.cornerRadius = 12
         container.layer?.masksToBounds = true
         visual.translatesAutoresizingMaskIntoConstraints = false
         hostingView.translatesAutoresizingMaskIntoConstraints = false
@@ -85,7 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ])
 
         let window = LauncherWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 640, height: 420),
+            contentRect: NSRect(x: 0, y: 0, width: 680, height: 480),
             styleMask: [.borderless],
             backing: .buffered,
             defer: false
@@ -94,7 +96,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.backgroundColor = .clear
         window.level = .statusBar
         window.hasShadow = true
-        window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        if UserDefaults.standard.object(forKey: "showOnAllSpaces") == nil {
+            UserDefaults.standard.set(true, forKey: "showOnAllSpaces")
+        }
+        if UserDefaults.standard.object(forKey: "centerOnShow") == nil {
+            UserDefaults.standard.set(true, forKey: "centerOnShow")
+        }
+        let showOnAllSpaces = UserDefaults.standard.bool(forKey: "showOnAllSpaces")
+        window.collectionBehavior = showOnAllSpaces ? [.canJoinAllSpaces, .fullScreenAuxiliary] : [.fullScreenAuxiliary]
         window.isReleasedWhenClosed = false
         window.isMovableByWindowBackground = true
         window.acceptsMouseMovedEvents = true
@@ -135,11 +144,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showWindow() {
         guard let window = window else { return }
-        centerWindow()
+        let showOnAllSpaces = UserDefaults.standard.bool(forKey: "showOnAllSpaces")
+        window.collectionBehavior = showOnAllSpaces ? [.canJoinAllSpaces, .fullScreenAuxiliary] : [.fullScreenAuxiliary]
+        let centerOnShow = UserDefaults.standard.bool(forKey: "centerOnShow")
+        if centerOnShow {
+            centerWindow()
+        }
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
         NotificationCenter.default.post(name: Notification.Name("SwiftLaunchFocusSearch"), object: nil)
         startDismissMonitors()
+    }
+
+    @objc private func quitApp() {
+        NSApp.terminate(nil)
+    }
+
+    @objc func openSettingsWindow() {
+        hideWindow()
+        if settingsWindow == nil {
+            let hosting = NSHostingView(rootView: SettingsView())
+            let window = NSWindow(
+                contentRect: NSRect(x: 0, y: 0, width: 420, height: 340),
+                styleMask: [.titled, .closable, .miniaturizable],
+                backing: .buffered,
+                defer: false
+            )
+            window.title = "Settings"
+            window.center()
+            window.isReleasedWhenClosed = false
+            window.contentView = hosting
+            settingsWindow = window
+        }
+
+        settingsWindow?.makeKeyAndOrderFront(nil)
     }
 
     private func hideWindow() {
@@ -159,8 +197,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            guard let self else { return event }
+            guard self.window?.isKeyWindow == true else { return event }
             guard event.keyCode == 53 else { return event }
-            self?.hideWindow()
+            self.hideWindow()
             return nil
         }
     }
@@ -179,6 +219,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func handleClickOutside(event: NSEvent) {
         guard let window = window else { return }
+        guard window.isVisible else { return }
         let clickPoint = NSEvent.mouseLocation
         if !window.frame.contains(clickPoint) {
             hideWindow()

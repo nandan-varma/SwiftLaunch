@@ -24,7 +24,7 @@ final class HotkeyService {
         let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
-            options: .defaultTap,
+            options: .listenOnly,
             eventsOfInterest: mask,
             callback: callback,
             userInfo: UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
@@ -60,9 +60,7 @@ final class HotkeyService {
 
     private func handleEvent(proxy: CGEventTapProxy, type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-            if let eventTap {
-                CGEvent.tapEnable(tap: eventTap, enable: true)
-            }
+            restartEventTap()
             return Unmanaged.passUnretained(event)
         }
 
@@ -71,12 +69,24 @@ final class HotkeyService {
         }
 
         let keyCode = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
-        if keyCode == hotkeyKeyCode && event.flags.contains(hotkeyFlags) {
+        let flags = event.flags
+        if keyCode == hotkeyKeyCode, isHotkeyFlags(flags) {
             NotificationCenter.default.post(name: .hotkeyPressed, object: nil)
-            return nil
+            return Unmanaged.passUnretained(event)
         }
 
         return Unmanaged.passUnretained(event)
+    }
+
+    private func isHotkeyFlags(_ flags: CGEventFlags) -> Bool {
+        let permitted: CGEventFlags = [.maskAlternate, .maskShift, .maskControl, .maskCommand, .maskAlphaShift]
+        let allowedFlags = flags.intersection(permitted)
+        return allowedFlags.contains(hotkeyFlags)
+    }
+
+    private func restartEventTap() {
+        stop()
+        start()
     }
 }
 

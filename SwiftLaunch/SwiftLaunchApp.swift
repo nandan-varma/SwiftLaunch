@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 @main
@@ -6,8 +7,15 @@ struct SwiftLaunchApp: App {
 
     var body: some Scene {
         Settings {
-            Text("SwiftLaunch Settings")
-                .frame(width: 420, height: 240)
+            SettingsView()
+        }
+        .commands {
+            CommandGroup(replacing: .appSettings) {
+                Button("Settings…") {
+                    NSApp.sendAction(#selector(AppDelegate.openSettingsWindow), to: nil, from: nil)
+                }
+                .keyboardShortcut(",", modifiers: .command)
+            }
         }
     }
 }

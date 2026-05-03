@@ -1,55 +1,62 @@
 import SwiftUI
+import AppKit
 
 struct ContentView: View {
     @StateObject private var viewModel = SearchViewModel()
     @FocusState private var isQueryFocused: Bool
-    @State private var keyMonitor: Any?
+    @AppStorage("closeAfterAction") private var closeAfterAction = true
+    @State private var mouseMoveMonitor: Any?
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 20)
-                .fill(Color.black.opacity(0.18))
+        VStack(spacing: 0) {
+            // Search field
+            HStack(spacing: 10) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundColor(.secondary)
 
-            VStack(alignment: .leading, spacing: 16) {
-                HStack {
-                    Text("SwiftLaunch")
-                        .font(.system(size: 18, weight: .semibold))
-                        .foregroundColor(.primary)
-                    Spacer()
-                    ShortcutGlyphsView()
-                }
-
-                TextField("Search apps, files, and commands", text: $viewModel.query)
+                TextField("Search apps and windows…", text: $viewModel.query)
                     .textFieldStyle(.plain)
-                    .font(.system(size: 20, weight: .medium))
-                    .padding(.vertical, 12)
-                    .padding(.horizontal, 14)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12)
-                            .fill(Color.white.opacity(0.18))
-                    )
+                    .font(.system(size: 22, weight: .regular))
                     .focused($isQueryFocused)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
 
+            Divider()
+
+            // Results
             ResultsListView(
                 sections: viewModel.sections,
                 selectedID: viewModel.selectedItem?.id,
+                isKeyboardDriven: viewModel.isKeyboardDriven,
                 onSelect: { item in
                     viewModel.select(item: item)
+                },
+                onMouseMoved: {
+                    viewModel.clearKeyboardDriven()
                 }
             )
 
-                ShortcutHintsView()
-            }
-            .padding(22)
+            Divider()
+
+            // Footer hints
+            FooterHintsView()
         }
-        .frame(width: 640, height: 420)
-        .padding(18)
+        .frame(width: 680, height: 480)
         .onAppear {
             isQueryFocused = true
-            startKeyMonitor()
+            let vm = viewModel
+            mouseMoveMonitor = NSEvent.addLocalMonitorForEvents(matching: .mouseMoved) { event in
+                vm.clearKeyboardDriven()
+                return event
+            }
         }
         .onDisappear {
-            stopKeyMonitor()
+            if let monitor = mouseMoveMonitor {
+                NSEvent.removeMonitor(monitor)
+                mouseMoveMonitor = nil
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: Notification.Name("SwiftLaunchFocusSearch"))) { _ in
             DispatchQueue.main.async {
@@ -68,82 +75,67 @@ struct ContentView: View {
         }
         .onSubmit {
             viewModel.activateSelected()
-            NotificationCenter.default.post(name: Notification.Name("SwiftLaunchHideWindow"), object: nil)
-        }
-    }
-
-    private func startKeyMonitor() {
-        if keyMonitor != nil { return }
-        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            switch event.keyCode {
-            case 125:
-                viewModel.moveSelection(direction: SearchViewModel.MoveDirection.down)
-                return nil
-            case 126:
-                viewModel.moveSelection(direction: SearchViewModel.MoveDirection.up)
-                return nil
-            default:
-                return event
+            if closeAfterAction {
+                NotificationCenter.default.post(name: Notification.Name("SwiftLaunchHideWindow"), object: nil)
             }
         }
     }
-
-    private func stopKeyMonitor() {
-        if let keyMonitor {
-            NSEvent.removeMonitor(keyMonitor)
-            self.keyMonitor = nil
-        }
-    }
 }
 
-private struct ShortcutGlyphsView: View {
-    var body: some View {
-        HStack(spacing: 6) {
-            ShortcutGlyph(text: "⌥")
-            ShortcutGlyph(text: "Space")
-        }
-    }
-}
-
-private struct ShortcutHintsView: View {
+private struct FooterHintsView: View {
     var body: some View {
         HStack(spacing: 8) {
-            ShortcutChip(key: "↑")
-            ShortcutChip(key: "↓", label: "Navigate")
-            ShortcutChip(key: "↩", label: "Open")
-            ShortcutChip(key: "⎋", label: "Close")
+            HStack(spacing: 4) {
+                FooterChip(key: "↩")
+                Text("Open")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.secondary)
+            }
+
+            HStack(spacing: 4) {
+                FooterChip(key: "⌘K")
+                Text("Actions")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.secondary)
+            }
+
+            HStack(spacing: 4) {
+                FooterChip(key: "↑↓")
+                Text("Navigate")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.secondary)
+            }
+
+            HStack(spacing: 4) {
+                FooterChip(key: "esc")
+                Text("Dismiss")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.secondary)
+            }
+
             Spacer()
         }
-        .font(.system(size: 12, weight: .medium))
-        .foregroundColor(.secondary)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
     }
 }
 
-private struct ShortcutChip: View {
+private struct FooterChip: View {
     let key: String
-    var label: String? = nil
 
     var body: some View {
-        HStack(spacing: 6) {
-            ShortcutGlyph(text: key)
-            if let label {
-                Text(label)
-            }
-        }
-    }
-}
-
-private struct ShortcutGlyph: View {
-    let text: String
-
-    var body: some View {
-        Text(text)
-            .font(.system(size: 11, weight: .semibold))
-            .padding(.vertical, 3)
-            .padding(.horizontal, 6)
+        Text(key)
+            .font(.system(size: 10, weight: .medium, design: .rounded))
+            .foregroundColor(.secondary)
+            .padding(.vertical, 2)
+            .padding(.horizontal, 5)
             .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(Color.white.opacity(0.22))
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(Color.primary.opacity(0.06))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 4)
+                    .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
             )
     }
 }

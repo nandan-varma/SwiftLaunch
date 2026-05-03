@@ -7,6 +7,8 @@ final class SearchViewModel: ObservableObject {
     @Published var query: String = ""
     @Published private(set) var sections: [SearchSection] = []
     @Published private(set) var selectedItem: SearchItem?
+    /// True when the last selection change came from keyboard navigation
+    @Published private(set) var isKeyboardDriven: Bool = false
 
     private let manager = SearchManager()
     private var cancellables = Set<AnyCancellable>()
@@ -44,6 +46,7 @@ final class SearchViewModel: ObservableObject {
             return
         }
 
+        isKeyboardDriven = true
         let currentIndex = items.firstIndex { $0.id == selectedItem?.id } ?? -1
         let delta = direction == .down ? 1 : -1
         let nextIndex = min(max(currentIndex + delta, 0), items.count - 1)
@@ -52,6 +55,10 @@ final class SearchViewModel: ObservableObject {
 
     func select(item: SearchItem) {
         selectedItem = item
+    }
+
+    func clearKeyboardDriven() {
+        isKeyboardDriven = false
     }
 
     func activateSelected() {
