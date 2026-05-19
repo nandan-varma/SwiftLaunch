@@ -7,6 +7,9 @@ struct SearchItem: Identifiable, Hashable {
     let kind: SearchItemKind
     let appInfo: AppInfo?
     let windowInfo: WindowInfo?
+    let extensionID: String?
+    let commandID: String?
+    let url: URL?
 }
 
 enum SearchItemKind: String, Hashable {
@@ -16,6 +19,7 @@ enum SearchItemKind: String, Hashable {
     case calculation
     case clipboard
     case window
+    case quicklink
 }
 
 struct AppInfo: Hashable {

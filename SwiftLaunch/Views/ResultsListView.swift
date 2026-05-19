@@ -140,6 +140,8 @@ private struct ResultRow: View {
             return "doc.on.clipboard.fill"
         case .window:
             return "macwindow"
+        case .quicklink:
+            return "link"
         }
     }
 }

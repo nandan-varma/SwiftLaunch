@@ -78,8 +78,33 @@ final class SearchViewModel: ObservableObject {
             if let windowInfo = selectedItem.windowInfo {
                 WindowManager.shared.activateWindow(windowInfo)
             }
+        case .command:
+            activateExtensionCommand(selectedItem)
+        case .quicklink:
+            if let url = selectedItem.url {
+                NSWorkspace.shared.open(url)
+            }
         default:
             break
+        }
+    }
+
+    private func activateExtensionCommand(_ item: SearchItem) {
+        guard let extensionID = item.extensionID, let commandID = item.commandID else { return }
+        let registry = ExtensionRegistry.shared
+        guard let bundle = registry.extensions.first(where: { $0.id == extensionID }) else { return }
+        guard let command = bundle.commands.first(where: { $0.id == commandID }) else { return }
+        guard let action = command.action else { return }
+        switch action.type {
+        case .openSettings:
+            DispatchQueue.main.async {
+                NSApp.sendAction(#selector(AppDelegate.openSettingsWindow), to: nil, from: nil)
+            }
+        case .openURL:
+            let url = URL(string: action.value)
+            if let url {
+                NSWorkspace.shared.open(url)
+            }
         }
     }
 
