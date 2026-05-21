@@ -142,6 +142,8 @@ private struct ResultRow: View {
             return "macwindow"
         case .quicklink:
             return "link"
+        case .extensionGroup:
+            return "puzzlepiece.extension"
         }
     }
 }

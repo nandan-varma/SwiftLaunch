@@ -20,6 +20,7 @@ enum SearchItemKind: String, Hashable {
     case clipboard
     case window
     case quicklink
+    case extensionGroup
 }
 
 struct AppInfo: Hashable {

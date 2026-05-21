@@ -165,18 +165,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if settingsWindow == nil {
             let hosting = NSHostingView(rootView: SettingsView())
             let window = NSWindow(
-                contentRect: NSRect(x: 0, y: 0, width: 420, height: 340),
-                styleMask: [.titled, .closable, .miniaturizable],
+                contentRect: NSRect(x: 0, y: 0, width: 560, height: 440),
+                styleMask: [.titled, .closable],
                 backing: .buffered,
                 defer: false
             )
-            window.title = "Settings"
+            window.title = "SwiftLaunch Settings"
             window.center()
             window.isReleasedWhenClosed = false
             window.contentView = hosting
+            window.toolbarStyle = .preference
             settingsWindow = window
         }
 
+        NSApp.activate(ignoringOtherApps: true)
         settingsWindow?.makeKeyAndOrderFront(nil)
     }
 

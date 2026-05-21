@@ -10,7 +10,8 @@ final class SearchViewModel: ObservableObject {
     /// True when the last selection change came from keyboard navigation
     @Published private(set) var isKeyboardDriven: Bool = false
 
-    private let manager = SearchManager()
+    private let manager: SearchManager
+    private let actionResolver: ActionResolver
     private var cancellables = Set<AnyCancellable>()
     private var refreshTimer: AnyCancellable?
 
@@ -19,7 +20,14 @@ final class SearchViewModel: ObservableObject {
         case down
     }
 
-    init() {
+    init(container: AppContainer = .shared) {
+        manager = SearchManager(
+            appManager: AppManager.shared,
+            windowManager: WindowManager.shared,
+            pipeline: container.searchPipeline
+        )
+        actionResolver = container.actionResolver
+
         sections = manager.search(query: "")
         selectedItem = flatItems.first
 
@@ -63,49 +71,7 @@ final class SearchViewModel: ObservableObject {
 
     func activateSelected() {
         guard let selectedItem else { return }
-        switch selectedItem.kind {
-        case .app:
-            if let appInfo = selectedItem.appInfo {
-                if appInfo.isRunning {
-                    if let app = NSRunningApplication.runningApplications(withBundleIdentifier: appInfo.bundleIdentifier).first {
-                        app.activate(options: [NSApplication.ActivationOptions.activateAllWindows, NSApplication.ActivationOptions.activateIgnoringOtherApps])
-                    }
-                } else {
-                    NSWorkspace.shared.openApplication(at: appInfo.url, configuration: NSWorkspace.OpenConfiguration())
-                }
-            }
-        case .window:
-            if let windowInfo = selectedItem.windowInfo {
-                WindowManager.shared.activateWindow(windowInfo)
-            }
-        case .command:
-            activateExtensionCommand(selectedItem)
-        case .quicklink:
-            if let url = selectedItem.url {
-                NSWorkspace.shared.open(url)
-            }
-        default:
-            break
-        }
-    }
-
-    private func activateExtensionCommand(_ item: SearchItem) {
-        guard let extensionID = item.extensionID, let commandID = item.commandID else { return }
-        let registry = ExtensionRegistry.shared
-        guard let bundle = registry.extensions.first(where: { $0.id == extensionID }) else { return }
-        guard let command = bundle.commands.first(where: { $0.id == commandID }) else { return }
-        guard let action = command.action else { return }
-        switch action.type {
-        case .openSettings:
-            DispatchQueue.main.async {
-                NSApp.sendAction(#selector(AppDelegate.openSettingsWindow), to: nil, from: nil)
-            }
-        case .openURL:
-            let url = URL(string: action.value)
-            if let url {
-                NSWorkspace.shared.open(url)
-            }
-        }
+        actionResolver.perform(item: selectedItem)
     }
 
     private var flatItems: [SearchItem] {

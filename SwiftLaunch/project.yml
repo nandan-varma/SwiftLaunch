@@ -18,7 +18,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.SwiftLaunch
         PRODUCT_NAME: SwiftLaunch
         GENERATE_INFOPLIST_FILE: true
-        INFOPLIST_KEY_LSUIElement: true
+        INFOPLIST_KEY_LSUIElement: false
         INFOPLIST_KEY_CFBundleDisplayName: SwiftLaunch
         INFOPLIST_KEY_CFBundleName: SwiftLaunch
         INFOPLIST_KEY_NSHumanReadableCopyright: Copyright © 2026

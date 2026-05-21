@@ -4,8 +4,8 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 ## Status
 
-- Current phase: Phase 3 - Calculator mode
-- In progress: Detect math input
+- Current phase: Phase 3 - Architecture foundations
+- In progress: Provider pipeline + visibility policy
 - Last updated: 2026-02-21
 
 ## Phase 0 - Project bootstrap and scaffolding
@@ -107,7 +107,46 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 - Search UI feels responsive (<50ms for in-memory data)
 
-## Phase 3 - Calculator mode
+## Phase 3 - Architecture foundations
+
+### Goals
+
+- Establish clean domain/application/infrastructure layering
+- Add search provider pipeline and visibility policy
+- Centralize actions and settings access for maintainability
+
+### Deliverables
+
+- [ ] `SearchProvider` protocol with Apps/Windows/Extensions/Quicklinks implementations
+- [ ] `SearchPipeline` composing providers, filtering, and ranking
+- [ ] `VisibilityPolicy` for enabled/disabled items (app/extension/command)
+- [ ] `ActionResolver` for search item execution
+- [ ] `SettingsStore` protocol with `UserDefaultsSettingsStore`
+- [ ] `AppContainer`/composition root for dependency injection
+
+### Files
+
+- `SwiftLaunch/Protocols/SearchProvider.swift`
+- `SwiftLaunch/Services/SearchPipeline.swift`
+- `SwiftLaunch/Services/VisibilityPolicy.swift`
+- `SwiftLaunch/Services/ActionResolver.swift`
+- `SwiftLaunch/Services/SettingsStore.swift`
+- `SwiftLaunch/AppContainer.swift`
+- `SwiftLaunch/Services/SearchManager.swift`
+- `SwiftLaunch/ViewModels/SearchViewModel.swift`
+
+### Validation
+
+- Search results are sourced via providers (apps/windows/extensions)
+- Disabling items in Settings hides them consistently in search
+- Actions execute through a single resolver path
+
+### Completion criteria
+
+- Architecture supports adding new providers without touching core search UI
+- Settings and search use the same policy/store for visibility
+
+## Phase 4 - Calculator mode
 
 ### Goals
 
@@ -134,7 +173,7 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 - Calculator mode matches design goals
 
-## Phase 4 - App and file search
+## Phase 5 - App and file search
 
 ### Goals
 
@@ -161,7 +200,7 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 - Search results update quickly with indexed data
 
-## Phase 5 - Clipboard history
+## Phase 6 - Clipboard history
 
 ### Goals
 
@@ -186,7 +225,7 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 - Clipboard items appear in search results
 
-## Phase 6 - Plugins system
+## Phase 7 - Plugins system
 
 ### Goals
 
@@ -217,7 +256,7 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 - Plugin loader functional with sample plugins
 
-## Phase 7 - Polish and UX
+## Phase 8 - Polish and UX
 
 ### Goals
 
@@ -244,7 +283,7 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 - UX aligns with Raycast-like polish
 
-## Phase 8 - Testing and packaging
+## Phase 9 - Testing and packaging
 
 ### Goals
 
