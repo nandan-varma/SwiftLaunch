@@ -4,8 +4,8 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 ## Status
 
-- Current phase: Phase 3 - Architecture foundations
-- In progress: Provider pipeline + visibility policy
+- Current phase: Phase 4 - Calculator mode
+- In progress: Detect math input
 - Last updated: 2026-02-21
 
 ## Phase 0 - Project bootstrap and scaffolding
@@ -117,12 +117,12 @@ This roadmap is a living implementation log. Each phase includes deliverables, f
 
 ### Deliverables
 
-- [ ] `SearchProvider` protocol with Apps/Windows/Extensions/Quicklinks implementations
-- [ ] `SearchPipeline` composing providers, filtering, and ranking
-- [ ] `VisibilityPolicy` for enabled/disabled items (app/extension/command)
-- [ ] `ActionResolver` for search item execution
-- [ ] `SettingsStore` protocol with `UserDefaultsSettingsStore`
-- [ ] `AppContainer`/composition root for dependency injection
+- [x] `SearchProvider` protocol with Apps/Windows/Extensions/Quicklinks implementations
+- [x] `SearchPipeline` composing providers, filtering, and ranking
+- [x] `VisibilityPolicy` for enabled/disabled items (app/extension/command)
+- [x] `ActionResolver` for search item execution
+- [x] `SettingsStore` protocol with `UserDefaultsSettingsStore`
+- [x] `AppContainer`/composition root for dependency injection
 
 ### Files
 

@@ -31,13 +31,13 @@ enum DefaultExtensions {
                     id: "swift-launch",
                     title: "SwiftLaunch",
                     subtitle: "Open project website",
-                    url: "https://example.com"
+                    url: "https://nandan.fyi"
                 ),
                 ExtensionQuicklink(
                     id: "docs",
                     title: "Documentation",
                     subtitle: "Open docs",
-                    url: "https://example.com/docs"
+                    url: "https://nandan.fyi/docs"
                 )
             ]
         )

@@ -13,47 +13,52 @@
 		162110FC89B3A5F90D9EA9C8 /* SearchManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08686864C58EE5501E4D30AA /* SearchManager.swift */; };
 		2D5B808805D7B45163D81ACF /* HotkeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E75116031313781170182F8C /* HotkeyService.swift */; };
 		2E497CF989E39A29B24140D8 /* ActionResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36C56C56F9B5C9B88045ADDE /* ActionResolver.swift */; };
+		41B5BBF5A46ED89F88EBB13D /* ExtensionRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6D8E55AC8BE1AA805BE746 /* ExtensionRegistry.swift */; };
 		42B933154B35C9694A2B3817 /* SwiftLaunch.xcodeproj in Resources */ = {isa = PBXBuildFile; fileRef = 31D8C03A15FF24376D1E87F0 /* SwiftLaunch.xcodeproj */; };
 		460F1E3BA4E2225AFEF87767 /* ResultsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC83CD0CED4D9491D734B4A /* ResultsListView.swift */; };
+		493F610C5224F7EAC60CC576 /* ExtensionCatalogModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07DE7CC5A30C71A79FA585BC /* ExtensionCatalogModels.swift */; };
 		4AEBA40569C77281069F2732 /* AppSearchProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516C734ACE20D1DAAA1B7F47 /* AppSearchProvider.swift */; };
 		4FE7A521DE4B0678A56FCBFF /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09949B7FE7F7AD7B3B6D9E3E /* SettingsStore.swift */; };
 		67A20D9794301214C4AB0757 /* VisibilityPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBCF7681A0FBF8CED6E8BDEC /* VisibilityPolicy.swift */; };
+		7893838F4ED8B7D372F849CA /* ExtensionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 799746DC5F9F1A50F5AD69AF /* ExtensionModels.swift */; };
 		7C1299E353D4332C16022406 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE119559C88D47B1F0C4A0EC /* AppContainer.swift */; };
 		8CCF58CBCE35463FDE8BF2F8 /* SearchItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08CCCB176A37204D79FD699 /* SearchItem.swift */; };
 		9C3DE5BAFF039F23499EA8D2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF33304017F930A09A900E6 /* SettingsView.swift */; };
 		A2BECD5BA86FAB22EB022976 /* ExtensionSearchProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E28960ADC7E23762E86538AF /* ExtensionSearchProvider.swift */; };
-		B4C723D1FE5BC04D715FF698 /* DefaultExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B89B8E56222CEE073DC6FA2 /* DefaultExtensions.swift */; };
 		C16A7125A5A472E62CA17FAE /* SwiftLaunchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684D8CEF3B5A3F5FEBD8A64C /* SwiftLaunchApp.swift */; };
-		C19CB17045D41FBC8A493D44 /* ExtensionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC5E6391D12EA4DFD6D98A20 /* ExtensionModels.swift */; };
 		C33D8B21B08AD95ADFE13F45 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73DAC1A3E62E116B31F6CDB9 /* SearchViewModel.swift */; };
 		C3E6F95374D2AC32AE23808B /* SearchContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18DA874D0F68CD81B3EF39B /* SearchContext.swift */; };
-		C7FF5ECD194E10D1D1386C7F /* ExtensionRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A5113708A88D60E71A7F491 /* ExtensionRegistry.swift */; };
 		C9C47D8FB335430424432966 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8FE1AB328424E303784BD5 /* ContentView.swift */; };
 		CB8628F5BE7304356192C2D9 /* WindowSearchProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2157A99C3DD61E10716B93D /* WindowSearchProvider.swift */; };
 		DB5F3E06CD9B830EBACE2A94 /* SearchProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40114C178FC6EDCC5B97842 /* SearchProvider.swift */; };
 		DF8CBE4BBD6CF242AE36FA83 /* AppManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1383BEA2B682627ED9CA5A3F /* AppManager.swift */; };
+		E826ACDF433AA704E032DBB6 /* DefaultExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4457C2B3A4C9800158ABF2E5 /* DefaultExtensions.swift */; };
+		EA23E25A2CF1F679B6DC8418 /* ExtensionCatalogBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC7461EB46E228DD30B87BF /* ExtensionCatalogBuilder.swift */; };
 		F24CEF1EC7E7009395F044C9 /* SearchSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B48CA65C51C12FBBDDA5A /* SearchSection.swift */; };
+		FC0E6658AEE3087DB225C493 /* SettingsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C796BA59423032DCA619EE /* SettingsState.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		07DE7CC5A30C71A79FA585BC /* ExtensionCatalogModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionCatalogModels.swift; sourceTree = "<group>"; };
 		08686864C58EE5501E4D30AA /* SearchManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchManager.swift; sourceTree = "<group>"; };
 		09949B7FE7F7AD7B3B6D9E3E /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 		101B48CA65C51C12FBBDDA5A /* SearchSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSection.swift; sourceTree = "<group>"; };
 		1383BEA2B682627ED9CA5A3F /* AppManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppManager.swift; sourceTree = "<group>"; };
 		31D8C03A15FF24376D1E87F0 /* SwiftLaunch.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = SwiftLaunch.xcodeproj; sourceTree = "<group>"; };
 		36C56C56F9B5C9B88045ADDE /* ActionResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionResolver.swift; sourceTree = "<group>"; };
-		3A5113708A88D60E71A7F491 /* ExtensionRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionRegistry.swift; sourceTree = "<group>"; };
 		3CF33304017F930A09A900E6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4457C2B3A4C9800158ABF2E5 /* DefaultExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultExtensions.swift; sourceTree = "<group>"; };
 		516C734ACE20D1DAAA1B7F47 /* AppSearchProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSearchProvider.swift; sourceTree = "<group>"; };
 		684D8CEF3B5A3F5FEBD8A64C /* SwiftLaunchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftLaunchApp.swift; sourceTree = "<group>"; };
-		6B89B8E56222CEE073DC6FA2 /* DefaultExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultExtensions.swift; sourceTree = "<group>"; };
 		73DAC1A3E62E116B31F6CDB9 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		799746DC5F9F1A50F5AD69AF /* ExtensionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionModels.swift; sourceTree = "<group>"; };
 		8BC83CD0CED4D9491D734B4A /* ResultsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsListView.swift; sourceTree = "<group>"; };
 		A08CCCB176A37204D79FD699 /* SearchItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchItem.swift; sourceTree = "<group>"; };
 		A3963E77B9CBB780B9D29759 /* SwiftLaunch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftLaunch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AC5E6391D12EA4DFD6D98A20 /* ExtensionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionModels.swift; sourceTree = "<group>"; };
+		AAC7461EB46E228DD30B87BF /* ExtensionCatalogBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionCatalogBuilder.swift; sourceTree = "<group>"; };
 		AE119559C88D47B1F0C4A0EC /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
 		B18DA874D0F68CD81B3EF39B /* SearchContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchContext.swift; sourceTree = "<group>"; };
+		B2C796BA59423032DCA619EE /* SettingsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsState.swift; sourceTree = "<group>"; };
 		B5AB95385DC17FED5E03DF47 /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
 		C2D8078A958130B1A9D3C35B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		CBCF7681A0FBF8CED6E8BDEC /* VisibilityPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisibilityPolicy.swift; sourceTree = "<group>"; };
@@ -63,12 +68,14 @@
 		E40114C178FC6EDCC5B97842 /* SearchProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchProvider.swift; sourceTree = "<group>"; };
 		E75116031313781170182F8C /* HotkeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyService.swift; sourceTree = "<group>"; };
 		EC8FE1AB328424E303784BD5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		FC6D8E55AC8BE1AA805BE746 /* ExtensionRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionRegistry.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		3B5E645726052F20A8C93A4A = {
 			isa = PBXGroup;
 			children = (
+				A8064E430B382A599CAC314D /* Extensions */,
 				B1048C9A4219DE0B2FA7249B /* Models */,
 				D7FF9A7FC00E1AE3416C9D5E /* Protocols */,
 				9802724722EFF0FA41A12B35 /* Services */,
@@ -86,6 +93,7 @@
 				C2D8078A958130B1A9D3C35B /* AppDelegate.swift */,
 				31D8C03A15FF24376D1E87F0 /* SwiftLaunch.xcodeproj */,
 				684D8CEF3B5A3F5FEBD8A64C /* SwiftLaunchApp.swift */,
+				A8064E430B382A599CAC314D /* Extensions */,
 				B1048C9A4219DE0B2FA7249B /* Models */,
 				D7FF9A7FC00E1AE3416C9D5E /* Protocols */,
 				9802724722EFF0FA41A12B35 /* Services */,
@@ -137,11 +145,10 @@
 			children = (
 				36C56C56F9B5C9B88045ADDE /* ActionResolver.swift */,
 				1383BEA2B682627ED9CA5A3F /* AppManager.swift */,
-				6B89B8E56222CEE073DC6FA2 /* DefaultExtensions.swift */,
-				3A5113708A88D60E71A7F491 /* ExtensionRegistry.swift */,
 				E75116031313781170182F8C /* HotkeyService.swift */,
 				08686864C58EE5501E4D30AA /* SearchManager.swift */,
 				D30E782F392AF27120F95E19 /* SearchPipeline.swift */,
+				B2C796BA59423032DCA619EE /* SettingsState.swift */,
 				CBCF7681A0FBF8CED6E8BDEC /* VisibilityPolicy.swift */,
 				B5AB95385DC17FED5E03DF47 /* WindowManager.swift */,
 				52B366954BB5F93AFB26C9DE /* Providers */,
@@ -149,10 +156,21 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		A8064E430B382A599CAC314D /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				4457C2B3A4C9800158ABF2E5 /* DefaultExtensions.swift */,
+				AAC7461EB46E228DD30B87BF /* ExtensionCatalogBuilder.swift */,
+				07DE7CC5A30C71A79FA585BC /* ExtensionCatalogModels.swift */,
+				799746DC5F9F1A50F5AD69AF /* ExtensionModels.swift */,
+				FC6D8E55AC8BE1AA805BE746 /* ExtensionRegistry.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
 		B1048C9A4219DE0B2FA7249B /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				AC5E6391D12EA4DFD6D98A20 /* ExtensionModels.swift */,
 				B18DA874D0F68CD81B3EF39B /* SearchContext.swift */,
 				A08CCCB176A37204D79FD699 /* SearchItem.swift */,
 				101B48CA65C51C12FBBDDA5A /* SearchSection.swift */,
@@ -240,9 +258,11 @@
 				DF8CBE4BBD6CF242AE36FA83 /* AppManager.swift in Sources */,
 				4AEBA40569C77281069F2732 /* AppSearchProvider.swift in Sources */,
 				C9C47D8FB335430424432966 /* ContentView.swift in Sources */,
-				B4C723D1FE5BC04D715FF698 /* DefaultExtensions.swift in Sources */,
-				C19CB17045D41FBC8A493D44 /* ExtensionModels.swift in Sources */,
-				C7FF5ECD194E10D1D1386C7F /* ExtensionRegistry.swift in Sources */,
+				E826ACDF433AA704E032DBB6 /* DefaultExtensions.swift in Sources */,
+				EA23E25A2CF1F679B6DC8418 /* ExtensionCatalogBuilder.swift in Sources */,
+				493F610C5224F7EAC60CC576 /* ExtensionCatalogModels.swift in Sources */,
+				7893838F4ED8B7D372F849CA /* ExtensionModels.swift in Sources */,
+				41B5BBF5A46ED89F88EBB13D /* ExtensionRegistry.swift in Sources */,
 				A2BECD5BA86FAB22EB022976 /* ExtensionSearchProvider.swift in Sources */,
 				2D5B808805D7B45163D81ACF /* HotkeyService.swift in Sources */,
 				460F1E3BA4E2225AFEF87767 /* ResultsListView.swift in Sources */,
@@ -253,6 +273,7 @@
 				DB5F3E06CD9B830EBACE2A94 /* SearchProvider.swift in Sources */,
 				F24CEF1EC7E7009395F044C9 /* SearchSection.swift in Sources */,
 				C33D8B21B08AD95ADFE13F45 /* SearchViewModel.swift in Sources */,
+				FC0E6658AEE3087DB225C493 /* SettingsState.swift in Sources */,
 				4FE7A521DE4B0678A56FCBFF /* SettingsStore.swift in Sources */,
 				9C3DE5BAFF039F23499EA8D2 /* SettingsView.swift in Sources */,
 				C16A7125A5A472E62CA17FAE /* SwiftLaunchApp.swift in Sources */,

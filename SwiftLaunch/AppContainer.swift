@@ -7,6 +7,7 @@ final class AppContainer {
     let visibilityPolicy: VisibilityPolicy
     let searchPipeline: SearchPipeline
     let actionResolver: ActionResolver
+    let catalogBuilder: ExtensionCatalogBuilder
 
     private init() {
         let store = UserDefaultsSettingsStore()
@@ -21,5 +22,9 @@ final class AppContainer {
         ])
 
         self.actionResolver = ActionResolver(registry: registry)
+        self.catalogBuilder = ExtensionCatalogBuilder(
+            extensionRegistry: registry,
+            appManager: AppManager.shared
+        )
     }
 }
