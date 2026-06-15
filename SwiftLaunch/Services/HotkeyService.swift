@@ -10,7 +10,7 @@ final class HotkeyService {
     func start() {
         guard eventTap == nil else { return }
 
-        guard ensureAccessibilityPermissions() else {
+        guard AccessibilityHelper.ensurePermissions() else {
             NotificationCenter.default.post(name: .hotkeyPermissionRequired, object: nil)
             return
         }
@@ -47,15 +47,6 @@ final class HotkeyService {
         }
         runLoopSource = nil
         eventTap = nil
-    }
-
-    private func ensureAccessibilityPermissions() -> Bool {
-        if AXIsProcessTrusted() {
-            return true
-        }
-
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
-        return AXIsProcessTrustedWithOptions(options)
     }
 
     private func handleEvent(proxy: CGEventTapProxy, type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {

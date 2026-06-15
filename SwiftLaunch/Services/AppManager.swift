@@ -1,7 +1,10 @@
 import AppKit
+import Foundation
+import os.log
 
 final class AppManager {
     static let shared = AppManager()
+    private let logger = Logger(subsystem: "com.nandanvarma.SwiftLaunch", category: "AppManager")
 
     private let applicationDirectories: [URL] = [
         URL(fileURLWithPath: "/Applications", isDirectory: true),
@@ -17,12 +20,19 @@ final class AppManager {
 
         for directory in applicationDirectories where FileManager.default.fileExists(atPath: directory.path) {
             guard let urls = try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) else {
+                logger.warning("Failed to read directory: \(directory.path)")
                 continue
             }
 
             for url in urls where url.pathExtension == "app" {
-                guard let bundle = Bundle(url: url) else { continue }
-                guard let bundleIdentifier = bundle.bundleIdentifier else { continue }
+                guard let bundle = Bundle(url: url) else {
+                    logger.warning("Failed to load bundle: \(url.path)")
+                    continue
+                }
+                guard let bundleIdentifier = bundle.bundleIdentifier else {
+                    logger.warning("Bundle missing identifier: \(url.path)")
+                    continue
+                }
                 let name = (bundle.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
                     ?? (bundle.object(forInfoDictionaryKey: "CFBundleName") as? String)
                     ?? url.deletingPathExtension().lastPathComponent
@@ -70,6 +80,6 @@ final class AppManager {
             return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
         }
 
-        return Array(apps.prefix(40))
+        return Array(apps.prefix(Constants.Search.maxResults))
     }
 }

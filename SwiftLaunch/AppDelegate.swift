@@ -7,42 +7,54 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var clickOutsideMonitor: Any?
     private var escapeMonitor: Any?
     private var settingsWindow: NSWindow?
+    private var notificationObservers: [NSObjectProtocol] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleHotkey),
-            name: Notification.Name("SwiftLaunchHotkeyPressed"),
-            object: nil
-        )
+        let hotkeyObserver = NotificationCenter.default.addObserver(
+            forName: Constants.Notifications.hotkeyPressed,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.handleHotkey()
+        }
+        notificationObservers.append(hotkeyObserver)
 
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleHotkeyPermissionRequired),
-            name: Notification.Name("SwiftLaunchHotkeyPermissionRequired"),
-            object: nil
-        )
+        let hotkeyPermissionObserver = NotificationCenter.default.addObserver(
+            forName: Constants.Notifications.hotkeyPermissionRequired,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.handleHotkeyPermissionRequired()
+        }
+        notificationObservers.append(hotkeyPermissionObserver)
 
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleWindowPermissionRequired),
-            name: Notification.Name("SwiftLaunchWindowPermissionRequired"),
-            object: nil
-        )
+        let windowPermissionObserver = NotificationCenter.default.addObserver(
+            forName: Constants.Notifications.windowPermissionRequired,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.handleWindowPermissionRequired()
+        }
+        notificationObservers.append(windowPermissionObserver)
 
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleHideWindow),
-            name: Notification.Name("SwiftLaunchHideWindow"),
-            object: nil
-        )
+        let hideWindowObserver = NotificationCenter.default.addObserver(
+            forName: Constants.Notifications.hideWindow,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.handleHideWindow()
+        }
+        notificationObservers.append(hideWindowObserver)
 
         hotkeyService.start()
-
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         hotkeyService.stop()
+        for observer in notificationObservers {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        notificationObservers.removeAll()
     }
 
     @objc private func handleHotkey() {
@@ -87,7 +99,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ])
 
         let window = LauncherWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 680, height: 480),
+            contentRect: NSRect(x: 0, y: 0, width: Constants.Window.width, height: Constants.Window.height),
             styleMask: [.borderless],
             backing: .buffered,
             defer: false
@@ -96,13 +108,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.backgroundColor = .clear
         window.level = .statusBar
         window.hasShadow = true
-        if UserDefaults.standard.object(forKey: "showOnAllSpaces") == nil {
-            UserDefaults.standard.set(true, forKey: "showOnAllSpaces")
+        if UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.showOnAllSpaces) == nil {
+            UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.showOnAllSpaces)
         }
-        if UserDefaults.standard.object(forKey: "centerOnShow") == nil {
-            UserDefaults.standard.set(true, forKey: "centerOnShow")
+        if UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.centerOnShow) == nil {
+            UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.centerOnShow)
         }
-        let showOnAllSpaces = UserDefaults.standard.bool(forKey: "showOnAllSpaces")
+        let showOnAllSpaces = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.showOnAllSpaces)
         window.collectionBehavior = showOnAllSpaces ? [.canJoinAllSpaces, .fullScreenAuxiliary] : [.fullScreenAuxiliary]
         window.isReleasedWhenClosed = false
         window.isMovableByWindowBackground = true
@@ -144,15 +156,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showWindow() {
         guard let window = window else { return }
-        let showOnAllSpaces = UserDefaults.standard.bool(forKey: "showOnAllSpaces")
+        let showOnAllSpaces = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.showOnAllSpaces)
         window.collectionBehavior = showOnAllSpaces ? [.canJoinAllSpaces, .fullScreenAuxiliary] : [.fullScreenAuxiliary]
-        let centerOnShow = UserDefaults.standard.bool(forKey: "centerOnShow")
+        let centerOnShow = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.centerOnShow)
         if centerOnShow {
             centerWindow()
         }
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
-        NotificationCenter.default.post(name: Notification.Name("SwiftLaunchFocusSearch"), object: nil)
+        NotificationCenter.default.post(name: Constants.Notifications.focusSearch, object: nil)
         startDismissMonitors()
     }
 
@@ -165,7 +177,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if settingsWindow == nil {
             let hosting = NSHostingView(rootView: SettingsView())
             let window = NSWindow(
-                contentRect: NSRect(x: 0, y: 0, width: 560, height: 440),
+                contentRect: NSRect(x: 0, y: 0, width: Constants.Settings.width, height: Constants.Settings.height),
                 styleMask: [.titled, .closable],
                 backing: .buffered,
                 defer: false

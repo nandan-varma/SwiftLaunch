@@ -1,6 +1,6 @@
 name: SwiftLaunch
 options:
-  bundleIdPrefix: com.example
+  bundleIdPrefix: com.nandanvarma
 settings:
   base:
     MACOSX_DEPLOYMENT_TARGET: 13.0
@@ -13,12 +13,25 @@ targets:
         excludes:
           - project.yml
           - ROADMAP.md
+          - SwiftLaunchTests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.SwiftLaunch
+        PRODUCT_BUNDLE_IDENTIFIER: com.nandanvarma.SwiftLaunch
         PRODUCT_NAME: SwiftLaunch
         GENERATE_INFOPLIST_FILE: true
         INFOPLIST_KEY_LSUIElement: false
         INFOPLIST_KEY_CFBundleDisplayName: SwiftLaunch
         INFOPLIST_KEY_CFBundleName: SwiftLaunch
         INFOPLIST_KEY_NSHumanReadableCopyright: Copyright © 2026
+
+  SwiftLaunchTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: SwiftLaunchTests
+    dependencies:
+      - target: SwiftLaunch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nandanvarma.SwiftLaunchTests
+        GENERATE_INFOPLIST_FILE: true

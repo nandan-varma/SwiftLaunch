@@ -4,11 +4,11 @@ import ServiceManagement
 import Foundation
 
 struct SettingsView: View {
-    @AppStorage("startAtLogin") private var startAtLogin = false
-    @AppStorage("closeAfterAction") private var closeAfterAction = true
-    @AppStorage("showOnAllSpaces") private var showOnAllSpaces = true
-    @AppStorage("centerOnShow") private var centerOnShow = true
-    @AppStorage("hotkeyLabel") private var hotkeyLabel = "Option + Space"
+    @AppStorage(Constants.UserDefaultsKeys.startAtLogin) private var startAtLogin = false
+    @AppStorage(Constants.UserDefaultsKeys.closeAfterAction) private var closeAfterAction = true
+    @AppStorage(Constants.UserDefaultsKeys.showOnAllSpaces) private var showOnAllSpaces = true
+    @AppStorage(Constants.UserDefaultsKeys.centerOnShow) private var centerOnShow = true
+    @AppStorage(Constants.UserDefaultsKeys.hotkeyLabel) private var hotkeyLabel = Constants.Hotkey.defaultLabel
     @StateObject private var settingsState = SettingsState()
 
     var body: some View {
@@ -31,7 +31,7 @@ struct SettingsView: View {
                     Label("Extensions", systemImage: "puzzlepiece.extension")
                 }
         }
-        .frame(width: 640, height: 480)
+        .frame(width: Constants.Settings.width, height: Constants.Settings.height)
     }
 
     private func updateLoginItem(enabled: Bool) {

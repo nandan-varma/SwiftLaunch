@@ -7,7 +7,6 @@ final class SearchViewModel: ObservableObject {
     @Published var query: String = ""
     @Published private(set) var sections: [SearchSection] = []
     @Published private(set) var selectedItem: SearchItem?
-    /// True when the last selection change came from keyboard navigation
     @Published private(set) var isKeyboardDriven: Bool = false
 
     private let manager: SearchManager
@@ -32,14 +31,22 @@ final class SearchViewModel: ObservableObject {
         selectedItem = flatItems.first
 
         $query
-            .debounce(for: .milliseconds(120), scheduler: RunLoop.main)
+            .debounce(for: .milliseconds(Constants.Search.debounceMilliseconds), scheduler: RunLoop.main)
             .removeDuplicates()
             .sink { [weak self] query in
                 self?.updateResults(for: query)
             }
             .store(in: &cancellables)
 
-        refreshTimer = Timer.publish(every: 2.5, on: .main, in: .common)
+        startRefreshTimer()
+    }
+
+    deinit {
+        refreshTimer?.cancel()
+    }
+
+    private func startRefreshTimer() {
+        refreshTimer = Timer.publish(every: Constants.Search.refreshIntervalSeconds, on: .main, in: .common)
             .autoconnect()
             .sink { [weak self] _ in
                 guard let self else { return }

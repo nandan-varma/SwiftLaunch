@@ -43,7 +43,7 @@ struct ContentView: View {
             // Footer hints
             FooterHintsView()
         }
-        .frame(width: 680, height: 480)
+        .frame(width: Constants.Window.width, height: Constants.Window.height)
         .onAppear {
             isQueryFocused = true
             let vm = viewModel
@@ -58,7 +58,7 @@ struct ContentView: View {
                 mouseMoveMonitor = nil
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: Notification.Name("SwiftLaunchFocusSearch"))) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: Constants.Notifications.focusSearch)) { _ in
             DispatchQueue.main.async {
                 isQueryFocused = true
             }
@@ -76,7 +76,7 @@ struct ContentView: View {
         .onSubmit {
             viewModel.activateSelected()
             if closeAfterAction {
-                NotificationCenter.default.post(name: Notification.Name("SwiftLaunchHideWindow"), object: nil)
+                NotificationCenter.default.post(name: Constants.Notifications.hideWindow, object: nil)
             }
         }
     }

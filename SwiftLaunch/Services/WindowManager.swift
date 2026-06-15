@@ -40,7 +40,7 @@ final class WindowManager {
     }
 
     func activateWindow(_ info: WindowInfo) {
-        guard ensureAccessibilityPermissions() else {
+        guard AccessibilityHelper.ensurePermissions() else {
             NotificationCenter.default.post(name: .windowPermissionRequired, object: nil)
             return
         }
@@ -65,15 +65,6 @@ final class WindowManager {
             AXUIElementSetAttributeValue(targetWindow, kAXFocusedAttribute as CFString, kCFBooleanTrue)
             AXUIElementPerformAction(targetWindow, kAXRaiseAction as CFString)
         }
-    }
-
-    private func ensureAccessibilityPermissions() -> Bool {
-        if AXIsProcessTrusted() {
-            return true
-        }
-
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
-        return AXIsProcessTrustedWithOptions(options)
     }
 
     private func windowTitle(_ element: AXUIElement) -> String {
