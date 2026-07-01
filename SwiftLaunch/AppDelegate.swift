@@ -2,12 +2,13 @@ import AppKit
 import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private var window: NSWindow?
+    private var window: NSPanel?
     private let hotkeyService = HotkeyService()
     private var clickOutsideMonitor: Any?
     private var escapeMonitor: Any?
     private var settingsWindow: NSWindow?
     private var notificationObservers: [NSObjectProtocol] = []
+    private var previouslyFocusedApp: NSRunningApplication?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let hotkeyObserver = NotificationCenter.default.addObserver(
@@ -100,10 +101,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let window = LauncherWindow(
             contentRect: NSRect(x: 0, y: 0, width: Constants.Window.width, height: Constants.Window.height),
-            styleMask: [.borderless],
+            styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
-        )
+        ) as! NSPanel
         window.isOpaque = false
         window.backgroundColor = .clear
         window.level = .statusBar
@@ -115,7 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.centerOnShow)
         }
         let showOnAllSpaces = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.showOnAllSpaces)
-        window.collectionBehavior = showOnAllSpaces ? [.canJoinAllSpaces, .fullScreenAuxiliary] : [.fullScreenAuxiliary]
+        window.collectionBehavior = showOnAllSpaces ? [.canJoinAllSpaces, .fullScreenAuxiliary, .transient] : [.fullScreenAuxiliary, .transient]
         window.isReleasedWhenClosed = false
         window.isMovableByWindowBackground = true
         window.acceptsMouseMovedEvents = true
@@ -156,14 +157,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showWindow() {
         guard let window = window else { return }
+
+        previouslyFocusedApp = NSWorkspace.shared.frontmostApplication
+
         let showOnAllSpaces = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.showOnAllSpaces)
-        window.collectionBehavior = showOnAllSpaces ? [.canJoinAllSpaces, .fullScreenAuxiliary] : [.fullScreenAuxiliary]
+        window.collectionBehavior = showOnAllSpaces ? [.canJoinAllSpaces, .fullScreenAuxiliary, .transient] : [.fullScreenAuxiliary, .transient]
         let centerOnShow = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.centerOnShow)
         if centerOnShow {
             centerWindow()
         }
-        NSApp.activate(ignoringOtherApps: true)
-        window.makeKeyAndOrderFront(nil)
+
+        window.orderFront(nil)
+        window.makeKey()
         NotificationCenter.default.post(name: Constants.Notifications.focusSearch, object: nil)
         startDismissMonitors()
     }
@@ -197,6 +202,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func hideWindow() {
         stopDismissMonitors()
         window?.orderOut(nil)
+        
+        if let app = previouslyFocusedApp, app.isTerminated == false {
+            app.activate(options: [])
+        }
+        previouslyFocusedApp = nil
     }
 
     @objc private func handleHideWindow() {
@@ -250,7 +260,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-private final class LauncherWindow: NSWindow {
+private final class LauncherWindow: NSPanel {
     override var canBecomeKey: Bool { true }
-    override var canBecomeMain: Bool { true }
+    override var canBecomeMain: Bool { false }
 }

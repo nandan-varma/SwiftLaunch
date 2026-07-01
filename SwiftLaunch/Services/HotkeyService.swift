@@ -63,7 +63,7 @@ final class HotkeyService {
         let flags = event.flags
         if keyCode == hotkeyKeyCode, isHotkeyFlags(flags) {
             NotificationCenter.default.post(name: .hotkeyPressed, object: nil)
-            return Unmanaged.passUnretained(event)
+            return nil
         }
 
         return Unmanaged.passUnretained(event)
