@@ -263,9 +263,10 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = EE0566FA5E061E4A6978D966 /* Build configuration list for PBXProject "SwiftLaunch" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -275,6 +276,7 @@
 			mainGroup = 3B5E645726052F20A8C93A4A;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			productRefGroup = 62CFCAEAD86025C612830D53 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (

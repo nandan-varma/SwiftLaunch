@@ -199,18 +199,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settingsWindow?.makeKeyAndOrderFront(nil)
     }
 
-    private func hideWindow() {
+    private func hideWindow(restoreFocus: Bool = true) {
         stopDismissMonitors()
         window?.orderOut(nil)
         
-        if let app = previouslyFocusedApp, app.isTerminated == false {
+        if restoreFocus, let app = previouslyFocusedApp, app.isTerminated == false {
             app.activate(options: [])
         }
         previouslyFocusedApp = nil
     }
 
     @objc private func handleHideWindow() {
-        hideWindow()
+        hideWindow(restoreFocus: false)
     }
 
     private func startDismissMonitors() {
